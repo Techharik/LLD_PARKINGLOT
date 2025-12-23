@@ -1,0 +1,72 @@
+Requirements of the system:
+   Parking Lot for urban envirnoment:
+      -  Multiple Vechile - car , bike , Lorry 
+      -  Parking Floor - Muliple Availability Floors 
+      -  Parking spot - Muliple sizes of spots - small , medium , large
+      -  Entry/ Exit Gates - Multiple Gates for IN and OUT - (let say 2 in get and 3 out get cuncurrency handling)
+      -  Automatic spot allocation(once the vechicle is in )
+      -  Praking Ticket - Automatic ticket charging ( Based on the duration of the vechicle in and out )
+      -  Realtime updates on available spots.
+
+//Enitity:
+Vechile - car , bike , Truck 
+Gates  - Entry and exits
+Parking Lot - Main
+Parking Floor - multiple floors
+Parking spot  - multiple size
+Display Board - Avaliablty spots
+Parking Ticket
+Payment Processing
+Vechicle Type
+
+//Detail Design with a Enitiy:
+
+Vechicle - it inherit from Vechile Types ( is  a relationship);
+
+----
+Vechicle - 
+    Id , Type:ENUM["2w","4w" ,"6w"] , car Number , Owner , createdAt
+
+----
+VechicalType - Id, name , size , createdAt 
+
+----
+Spot -
+ - Id , Type , status:ENUM ,Occupied , isClosed:
+ - floor: relation ,specilaity: ["EV","NORMAL","HANDICAPPED"] ,createdAt 
+
+
+ - setForMaintance()
+ - removeMaintance()
+ - parkVechicle()
+ - unParkVechicle()
+
+
+ - NF - Algorithm - to occpy the spot 
+
+----
+Floor - Id ,  capcity  , is Occupied , isClosed, createdAt
+ - setForMaintance()
+ - removeMaintance()
+ - getAvailableSpots()
+ - upateAvaiableSpot()
+ - has - a relationship with display board
+
+ 
+parking Lot : 
+id, name , address, TotalFloors , Display Panel , exit Gate, entry Gate , isFull , AvailableSpot
+
+parkVechicle , exitVecile
+
+Ticket - Id,EntryTime , ExitTime , VechicleId ,floorId, SpotID , Spot Size
+ - Calculate the Price ( based on (entry , exit)duration and spot size )
+
+
+Gate - id , name , type ,createdAt
+- get spot to vechicle(parkingFloor, vechicle)
+-entry gate:Gentrate ticket
+-exitGate: close the ticket , PaymentProcessing
+-
+
+DispplayBoard:
+ - show(string)
